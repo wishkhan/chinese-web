@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Dragon - Authentic Chinese Cuisine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .menu-item {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .menu-item:hover {
+            border-left-color: #dc2626;
+            background-color: #fef2f2;
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-playfair font-bold text-red-600">🐉 Golden Dragon</div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-red-600 px-3 py-2 font-medium transition-colors">Home</a>
+                        <a href="#menu" class="text-gray-700 hover:text-red-600 px-3 py-2 font-medium transition-colors">Menu</a>
+                        <a href="#about" class="text-gray-700 hover:text-red-600 px-3 py-2 font-medium transition-colors">About</a>
+                        <a href="#contact" class="text-gray-700 hover:text-red-600 px-3 py-2 font-medium transition-colors">Contact</a>
+                        <button class="bg-red-600 text-white px-4 py-1.5 rounded-full hover:bg-red-700 transition-colors font-medium text-sm">Order Now</button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-red-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-red-600">Home</a>
+                <a href="#menu" class="block px-3 py-2 text-gray-700 hover:text-red-600">Menu</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-red-600">About</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-red-600">Contact</a>
+                <button class="w-full text-left bg-red-600 text-white px-3 py-1.5 rounded hover:bg-red-700 text-sm">Order Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-playfair font-bold mb-6 leading-tight">
+                        Authentic Chinese Cuisine
+                    </h1>
+                    <p class="text-xl mb-8 text-red-100 leading-relaxed">
+                        Experience the rich flavors and traditions of China with our carefully crafted dishes, made from the finest ingredients and time-honored recipes.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button class="bg-white text-red-600 px-6 py-2.5 rounded-full font-semibold hover:bg-gray-100 transition-colors text-sm">
+                            View Menu
+                        </button>
+                        <button class="border-2 border-white text-white px-6 py-2.5 rounded-full font-semibold hover:bg-white hover:text-red-600 transition-colors text-sm">
+                            Make Reservation
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="floating-animation text-8xl mb-4">🥢</div>
+                    <div class="grid grid-cols-2 gap-4 text-4xl">
+                        <div class="floating-animation" style="animation-delay: -1s;">🥟</div>
+                        <div class="floating-animation" style="animation-delay: -2s;">🍜</div>
+                        <div class="floating-animation" style="animation-delay: -3s;">🦐</div>
+                        <div class="floating-animation" style="animation-delay: -4s;">🍚</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Featured Dishes</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Discover our most popular and beloved dishes, each prepared with authentic techniques and premium ingredients.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center text-6xl">
+                        🍜
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Beef Noodle Soup</h3>
+                        <p class="text-gray-600 mb-4">Rich, flavorful broth with tender beef and hand-pulled noodles</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-red-600">$16.99</span>
+                            <button class="bg-red-600 text-white px-3 py-1.5 rounded-full hover:bg-red-700 transition-colors text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-6xl">
+                        🥟
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Pork Dumplings</h3>
+                        <p class="text-gray-600 mb-4">Handmade dumplings filled with seasoned pork and vegetables</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-red-600">$12.99</span>
+                            <button class="bg-red-600 text-white px-3 py-1.5 rounded-full hover:bg-red-700 transition-colors text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-6xl">
+                        🦐
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Kung Pao Shrimp</h3>
+                        <p class="text-gray-600 mb-4">Spicy stir-fried shrimp with peanuts and dried chilies</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-red-600">$18.99</span>
+                            <button class="bg-red-600 text-white px-3 py-1.5 rounded-full hover:bg-red-700 transition-colors text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Our Menu</h2>
+                <p class="text-xl text-gray-600">Explore our extensive collection of traditional and modern Chinese dishes</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Appetizers -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-playfair font-bold mb-6 text-red-600 border-b-2 border-red-100 pb-2">🥢 Appetizers</h3>
+                    <div class="space-y-4">
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-lg">Spring Rolls (4 pieces)</h4>
+                                    <p class="text-gray-600 text-sm">Crispy vegetable spring rolls with sweet & sour sauce</p>
+                                </div>
+                                <span class="font-bold text-red-600">$8.99</span>
+                            </div>
+                        </div>
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-lg">Pot Stickers (6 pieces)</h4>
+                                    <p class="text-gray-600 text-sm">Pan-fried pork dumplings with ginger soy sauce</p>
+                                </div>
+                                <span class="font-bold text-red-600">$10.99</span>
+                            </div>
+                        </div>
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-lg">Crab Rangoon (8 pieces)</h4>
+                                    <p class="text-gray-600 text-sm">Crispy wontons filled with cream cheese and crab</p>
+                                </div>
+                                <span class="font-bold text-red-600">$9.99</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Dishes -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-playfair font-bold mb-6 text-red-600 border-b-2 border-red-100 pb-2">🍚 Main Dishes</h3>
+                    <div class="space-y-4">
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-lg">General Tso's Chicken</h4>
+                                    <p class="text-gray-600 text-sm">Sweet and spicy crispy chicken with steamed rice</p>
+                                </div>
+                                <span class="font-bold text-red-600">$15.99</span>
+                            </div>
+                        </div>
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-lg">Mongolian Beef</h4>
+                                    <p class="text-gray-600 text-sm">Tender beef with onions and scallions in savory sauce</p>
+                                </div>
+                                <span class="font-bold text-red-600">$17.99</span>
+                            </div>
+                        </div>
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-lg">Ma Po Tofu</h4>
+                                    <p class="text-gray-600 text-sm">Silky tofu in spicy Sichuan sauce with ground pork</p>
+                                </div>
+                                <span class="font-bold text-red-600">$13.99</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-6">Our Story</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        For over 30 years, Golden Dragon has been serving authentic Chinese cuisine to our community. Our master chefs bring generations of culinary expertise, using traditional techniques and the finest ingredients to create unforgettable dining experiences.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        From our signature Peking duck to our hand-pulled noodles, every dish tells a story of Chinese culinary heritage. We're committed to preserving these traditions while creating new memories for families and friends.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">30+</div>
+                            <div class="text-gray-600">Years of Excellence</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">50+</div>
+                            <div class="text-gray-600">Authentic Dishes</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-red-500 to-orange-600 rounded-3xl p-12 text-white">
+                        <div class="text-8xl mb-6">🏮</div>
+                        <h3 class="text-2xl font-playfair font-bold mb-4">Traditional Excellence</h3>
+                        <p class="text-red-100">Bringing authentic flavors from China to your table with love and tradition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold mb-4">Visit Us Today</h2>
+                <p class="text-xl text-gray-300">Experience authentic Chinese cuisine in a warm, welcoming atmosphere</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-4">📍</div>
+                    <h3 class="text-xl font-semibold mb-2">Location</h3>
+                    <p class="text-gray-300">123 Dragon Street<br>Chinatown, NY 10013</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">📞</div>
+                    <h3 class="text-xl font-semibold mb-2">Phone</h3>
+                    <p class="text-gray-300">(555) 123-DRAGON<br>(555) 123-3724</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🕒</div>
+                    <h3 class="text-xl font-semibold mb-2">Hours</h3>
+                    <p class="text-gray-300">Mon-Thu: 11am-10pm<br>Fri-Sun: 11am-11pm</p>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- Reservation Modal -->
+    <div id="reservationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-playfair font-bold text-gray-900">🍽️ Table Reservation</h3>
+                    <button id="closeReservationModal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                
+                <div class="mb-4 p-4 bg-blue-50 rounded-lg">
+                    <p class="text-sm text-blue-800"><strong>Reservation ka matlab:</strong> Restaurant mein table book karna. Aap specific date aur time par aake restaurant mein khana kha sakte hain.</p>
+                </div>
+                
+                <form id="reservationForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Aapka naam">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="03XX-XXXXXXX">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                            <input type="date" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Time</label>
+                            <select required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                <option value="">Select time</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="11:30">11:30 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="12:30">12:30 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="13:30">1:30 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="18:30">6:30 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="19:30">7:30 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="20:30">8:30 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Number of People</label>
+                        <select required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <option value="">Kitne log?</option>
+                            <option value="1">1 person</option>
+                            <option value="2">2 people</option>
+                            <option value="3">3 people</option>
+                            <option value="4">4 people</option>
+                            <option value="5">5 people</option>
+                            <option value="6">6 people</option>
+                            <option value="7">7 people</option>
+                            <option value="8">8 people</option>
+                            <option value="more">8+ people</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Special Requests</label>
+                        <textarea class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 h-16" placeholder="Birthday celebration, window seat, etc. (optional)"></textarea>
+                    </div>
+                    
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" id="cancelReservation" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">Cancel</button>
+                        <button type="submit" class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium">Book Table</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-playfair font-bold text-gray-900">🍜 Order Online</h3>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                
+                <form id="orderForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Aapka naam">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="03XX-XXXXXXX">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Delivery Address</label>
+                        <textarea required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 h-20" placeholder="Delivery ka address"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select Dishes</label>
+                        <div class="space-y-2 max-h-40 overflow-y-auto border border-gray-200 rounded-lg p-3">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" value="Beef Noodle Soup - $16.99">
+                                <span class="text-sm">🍜 Beef Noodle Soup - $16.99</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" value="Pork Dumplings - $12.99">
+                                <span class="text-sm">🥟 Pork Dumplings - $12.99</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" value="Kung Pao Shrimp - $18.99">
+                                <span class="text-sm">🦐 Kung Pao Shrimp - $18.99</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" value="General Tso's Chicken - $15.99">
+                                <span class="text-sm">🍗 General Tso's Chicken - $15.99</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" value="Mongolian Beef - $17.99">
+                                <span class="text-sm">🥩 Mongolian Beef - $17.99</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" value="Ma Po Tofu - $13.99">
+                                <span class="text-sm">🧈 Ma Po Tofu - $13.99</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Special Instructions</label>
+                        <textarea class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 h-16" placeholder="Koi special request? (optional)"></textarea>
+                    </div>
+                    
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" id="cancelOrder" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">Cancel</button>
+                        <button type="submit" class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-playfair font-bold mb-4 md:mb-0">🐉 Golden Dragon</div>
+                <div class="text-gray-400">© 2024 Golden Dragon Restaurant. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Add to cart functionality
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Add to Cart')) {
+                button.addEventListener('click', function() {
+                    const dishName = this.closest('.card-hover').querySelector('h3').textContent;
+                    
+                    // Create notification
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+                    notification.textContent = `${dishName} added to cart!`;
+                    document.body.appendChild(notification);
+                    
+                    // Show notification
+                    setTimeout(() => {
+                        notification.classList.remove('translate-x-full');
+                    }, 100);
+                    
+                    // Hide notification
+                    setTimeout(() => {
+                        notification.classList.add('translate-x-full');
+                        setTimeout(() => {
+                            document.body.removeChild(notification);
+                        }, 300);
+                    }, 3000);
+                });
+            }
+        });
+        
+        // Reservation Modal Functions
+        function showReservationModal() {
+            document.getElementById('reservationModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('#reservationModal input[type="date"]').setAttribute('min', today);
+        }
+        
+        function hideReservationModal() {
+            document.getElementById('reservationModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.getElementById('reservationForm').reset();
+        }
+
+        // Order Modal Functions
+        function showOrderModal() {
+            document.getElementById('orderModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.getElementById('orderForm').reset();
+        }
+        
+        // Reservation Modal event listeners
+        document.getElementById('closeReservationModal').addEventListener('click', hideReservationModal);
+        document.getElementById('cancelReservation').addEventListener('click', hideReservationModal);
+        
+        // Close reservation modal when clicking outside
+        document.getElementById('reservationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideReservationModal();
+            }
+        });
+
+        // Modal event listeners
+        document.getElementById('closeModal').addEventListener('click', hideOrderModal);
+        document.getElementById('cancelOrder').addEventListener('click', hideOrderModal);
+        
+        // Close modal when clicking outside
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideOrderModal();
+            }
+        });
+        
+        // Order form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const name = this.querySelector('input[type="text"]').value;
+            const phone = this.querySelector('input[type="tel"]').value;
+            const address = this.querySelector('textarea').value;
+            
+            // Get selected dishes
+            const selectedDishes = [];
+            this.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                selectedDishes.push(checkbox.value);
+            });
+            
+            if (selectedDishes.length === 0) {
+                alert('❌ Koi dish select nahi ki! Please select at least one dish.');
+                return;
+            }
+            
+            // Show success message
+            hideOrderModal();
+            
+            const successMsg = `✅ Order placed successfully!\n\nName: ${name}\nPhone: ${phone}\nDishes: ${selectedDishes.length} items\n\nHum aapko 15-20 minutes mein call karenge order confirm karne ke liye. Delivery time: 30-45 minutes.`;
+            alert(successMsg);
+        });
+
+        // Reservation form submission
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = this.querySelector('input[type="text"]').value;
+            const phone = this.querySelector('input[type="tel"]').value;
+            const date = this.querySelector('input[type="date"]').value;
+            const time = this.querySelector('select').value;
+            const people = this.querySelectorAll('select')[1].value;
+            const requests = this.querySelector('textarea').value;
+            
+            // Format date for display
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            // Show success message
+            hideReservationModal();
+            
+            const successMsg = `✅ Table reservation confirmed!\n\nName: ${name}\nPhone: ${phone}\nDate: ${formattedDate}\nTime: ${time}\nPeople: ${people}\n${requests ? 'Special requests: ' + requests + '\n' : ''}\nHum aapko 1 day pehle call karenge reservation confirm karne ke liye. Please arrive 10 minutes early.`;
+            alert(successMsg);
+        });
+
+        // Wait for page to load completely
+        window.addEventListener('load', function() {
+            // Order Now buttons
+            const orderButtons = document.querySelectorAll('button');
+            
+            orderButtons.forEach(button => {
+                const buttonText = button.textContent.trim();
+                
+                if (buttonText.includes('Order Now')) {
+                    button.onclick = function() {
+                        showOrderModal();
+                    };
+                }
+                
+                if (buttonText.includes('Make Reservation') || buttonText.includes('Make a Reservation')) {
+                    button.onclick = function() {
+                        showReservationModal();
+                    };
+                }
+                
+                if (buttonText.includes('View Menu')) {
+                    button.onclick = function() {
+                        document.querySelector('#menu').scrollIntoView({ behavior: 'smooth' });
+                    };
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9865adcd8357d051',t:'MTc1OTA4ODA3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
